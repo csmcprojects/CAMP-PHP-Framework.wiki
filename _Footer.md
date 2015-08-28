@@ -1,1 +1,1 @@
-(c) Carlos Campos <csamuelcampos[at]gmail.com>
+by Carlos Campos
