@@ -14,5 +14,5 @@ There is lot of work to do, bellow I list what as been done and what will be don
 3. Document the javascript source code
 4. Search for bugs
 5. Add more functionality
-    1. SEO support by adding support to _unscaped_fragment mechanic
+    1. SEO support by adding support to _escaped_fragment_ mechanic
     2. Improve the general API as needed
