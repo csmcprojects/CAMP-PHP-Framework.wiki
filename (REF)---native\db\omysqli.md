@@ -1,5 +1,5 @@
 #omysqli
-## The omysqli class is allows to connect to a mysql database and perform any query as necessary.
+## The omysqli class allows to connect to a mysql database and perform any query necessary using the appropriate methods available.
 This class is the only class from the native namespace that you **MUST create an instance of**. The others can be accessed statically.
 
 ### Attributes
