@@ -6,13 +6,19 @@ There is lot of work to do, bellow I list what as been done and what will be don
 
 ### What is done
 1. Source code files are all documented.
-2. Platform is stable enough for creating a simple websites with functionality added through csmc modules
+2. Platform is stable enough for creating a simple websites with functionality added through csmc modules.
+3. 8% of the reference manual for the native methods.
+
+### What is being done
+1. The reference manual.
+2. A very simple blog module.
+3. A simple authentication system.
+4. Search for bugs.
 
 ### What will be done
-1. Optimize a lot the javascript/jquery source code (I have little experience on javascript)
-2. Optimize and remove redundant css code
-3. Document the javascript source code
-4. Search for bugs
-5. Add more functionality
+1. Optimize a lot the javascript/jquery source code (I have little experience on javascript).
+2. Optimize and remove redundant css code.
+3. Document the javascript source code.
+4. Added functionality for:
     1. SEO support by adding support to _escaped_fragment_ mechanic
     2. Improve the general API as needed
