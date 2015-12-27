@@ -58,13 +58,16 @@ This class is the only class from the native namespace that you **MUST create an
 ```
 
 ### dataExecute
-**Description:** Returns a multidimensional associative array of data.
+**Description:** Returns a multidimensional associative array of data from a SELECT type query.
 
 **Parameters:**
 1. $query - The query string to be executed. Depending on the query this method is more appropriate for SELECT query's.
 2. $rows - The rows names used in the associative array. They MUST be at least the same that are requested in the SELECT query. 
 
-**Return type:** string
+**Return type:** 
+1. Single array - When there is only one result from the query.
+2. Associative array - When there are multiple results from the query.
+3. Boolean false - When the query fails to execute.
 
 **Example: Single result **
 ```php
@@ -86,8 +89,51 @@ This class is the only class from the native namespace that you **MUST create an
             foreach($result as $key => $value){
                 echo "My name is ".$result["name"]." and my id is ".$result["id"].".";
             }
-            //output example : array(2){ [0] => array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }, [1] => array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }}
+            //output example : array(2){ [0] => array(2) {["id"]=> string(1) "1",
+            //                 ["name"]=> string(3) "Max" }, [1] => array(2) {["id"]=> string(1)
+            //                 "1", ["name"]=> string(3) "Max" }}
             //                 My name is Max and my id is 1.
             //                 My name is John and my id is 2.
+        }
+```
+
+### countExecute
+**Description:** Returns a certain number from a COUNT type query.
+
+**Parameters:**
+1. $query - The query string to be executed.
+
+**Return type:** integer
+
+**Example:**
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+	    $count = $omysqli->countExecute("SELECT COUNT(column_name) FROM table_name");
+	    return ios::out("I counted ".$count." values.");
+            //output example: I counted 8 values.
+        }
+```
+
+### boolExecute
+**Description:** Executes a query that does not return a value. Returns true if the query executes successfully and false otherwise.
+
+**Parameters:**
+1. $query - The query string to be executed.
+
+**Return type:** boolean(true or false)
+
+**Example:**
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+	    if($omysqli->boolExecute("UPDATE table_name SET column1=value1 WHERE some_column=some_value;"){
+                $wrap = "The table was updated!";
+            } else {
+                $wrap = "Something went wrong: ". $omysqli->error();
+            }
+	    return ios::out($wrap);
+            //output example: The table was updated!
+            //output example: Something went wrong: Invalid column
         }
 ```
