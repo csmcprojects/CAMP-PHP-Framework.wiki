@@ -8,26 +8,86 @@ This class is the only class from the native namespace that you **MUST create an
 ## Public Methods
 
 ### error
-Description: Returns a verbose error about a mysqli query
-Return type: string
+**Description:** Returns a verbose error about a mysqli query.
 
-Example:
-``php
-<?php
-    namespace csmc\modules\myModuleNamespace;
-    use csmc\native\db\omysqli as omysqli;
-    class myClass{
-	 	public static myCoolMethod(){
-	 		$myCon = new omysqli();
-	 		$wrap = "";
-	 		if($data = $omysqli->dataExecute("SELECT * FROM table", "id,name,age")){
-	 			//show stuff
-	 		} else {
-	 			$wrap .= "An error occurred: ". $myCon->error();
-	 		}
-	 		ios::out($wrap);
-	 	}
- 	}
-?>
-``
-	
+**Return type:** string
+
+**Example:**
+```php
+    public static function test(){
+	$myCon = new omysqli();
+        $wrap = "";
+        if($data = $myCon->boolExecute("SET a=1")){
+            //show stuff
+        } else {
+            $wrap .= "An error occurred: ". $myCon->error();
+        }
+        ios::out($wrap);
+        //outputs: An error occurred: Unknown system variable 'a'
+	}
+```
+
+### sanitize
+**Description:** Sanitizes a string using real_escape_string, htmlentities and strip_tags.
+
+**Return type:** string
+
+**Example:**
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+	    $wrap = $omysqli->sanitize(".nfcç/&40º#!\"\$\"!''dsad'.uO)%&(/E$%R\"\$#");
+	    return ios::out($wrap);
+            //outputs: .nfcç/&40º#!\"$\"!\'\'dsad\'.uO)%&(/E$%R\"$#
+        }
+```	
+
+### sanitize
+**Description:** Sanitizes a string using real_escape_string, htmlentities and strip_tags.
+
+**Return type:** string
+
+**Example:**
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+	    $wrap = $omysqli->sanitize(".nfcç/&40º#!\"\$\"!''dsad'.uO)%&(/E$%R\"\$#");
+	    return ios::out($wrap);
+            //outputs: .nfcç/&40º#!\"$\"!\'\'dsad\'.uO)%&(/E$%R\"$#
+        }
+```
+
+### dataExecute
+**Description:** Returns a multidimensional associative array of data.
+
+**Parameters:**
+1. $query - The query string to be executed. Depending on the query this method is more appropriate for SELECT query's.
+2. $rows - The rows names used in the associative array. They MUST be at least the same that are requested in the SELECT query. 
+
+**Return type:** string
+
+**Example: Single result **
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+            $result = $omysqli->dataExecute("SELECT * FROM myTable", "id,name");
+            var_dump($result);
+            echo "My name is ".$result["name"]." and my id is ".$result["id"].".";
+            //output example : array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }
+            //                 My name is Max and my id is 1.
+        }
+```
+**Example: Multiple results **
+```php
+	public static function test(){
+            $omysqli = new omysqli();
+            $result = $omysqli->dataExecute("SELECT * FROM myTable", "id,name");
+            var_dump($result);
+            foreach($result as $key => $value){
+                echo "My name is ".$result["name"]." and my id is ".$result["id"].".";
+            }
+            //output example : array(2){ [0] => array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }, [1] => array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }}
+            //                 My name is Max and my id is 1.
+            //                 My name is John and my id is 2.
+        }
+```
