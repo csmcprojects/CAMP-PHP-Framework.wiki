@@ -68,7 +68,7 @@ This class is the only class from the native namespace that you **MUST create an
             $omysqli = new omysqli();
             $result = $omysqli->dataExecute("SELECT * FROM myTable", "id,name");
             var_dump($result);
-            echo "My name is ".$result["name"]." and my id is ".$result["id"].".";
+            echo "My name is ".$result[0]["name"]." and my id is ".$result[0]["id"].".";
             //output example : array(2) {["id"]=> string(1) "1", ["name"]=> string(3) "Max" }
             //                 My name is Max and my id is 1.
         }
@@ -80,8 +80,14 @@ This class is the only class from the native namespace that you **MUST create an
             $result = $omysqli->dataExecute("SELECT * FROM myTable", "id,name");
             var_dump($result);
             foreach($result as $key => $value){
-                echo "My name is ".$result["name"]." and my id is ".$result["id"].".";
+                echo "My name is ".$value["name"]." and my id is ".$value["id"].".";
             }
+            //or if you prefer
+            //for($i = 0; $i < count($result); $i++){
+            //    if(isset($result[$i])){
+            //        echo "My name is ".$value["name"]." and my id is ".$value["id"].".";
+            //    }
+            //}
             //output example : array(2){ [0] => array(2) {["id"]=> string(1) "1",
             //                 ["name"]=> string(3) "Max" }, [1] => array(2) {["id"]=> string(1)
             //                 "1", ["name"]=> string(3) "Max" }}
