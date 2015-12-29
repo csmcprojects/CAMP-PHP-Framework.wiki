@@ -85,7 +85,7 @@ This class is the only class from the native namespace that you **MUST create an
             //or if you prefer
             //for($i = 0; $i < count($result); $i++){
             //    if(isset($result[$i])){
-            //        echo "My name is ".$value["name"]." and my id is ".$value["id"].".";
+            //        echo "My name is ".$result[$i]["name"]." and my id is ".$result[$i]["id"].".";
             //    }
             //}
             //output example : array(2){ [0] => array(2) {["id"]=> string(1) "1",
