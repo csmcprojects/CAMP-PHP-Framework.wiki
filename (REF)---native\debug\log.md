@@ -1,0 +1,21 @@
+# native\debug\log
+
+## The log class allows programmers to add log entries to the application log and display it as needed.
+
+All the public methods are static methods.
+
+### Atributes
+
+The are no atributes for this class but there are public constants used to set the level of the log entry.
+
+```php
+	const EMERGENCY = "emergency";		// System is unusable.
+    const ALERT     = "alert";			// Action must be taken immediately.Example: Entire website down, database unavailable, etc. 
+										// This should trigger the SMS alerts and wake you up.
+    const CRITICAL  = "critical";		// Critical conditions. Example: Application component unavailable, unexpected exception.
+    const ERROR     = "error";			// Runtime errors that do not require immediate action but should typically be logged and monitored.
+    const WARNING   = "warning";		// Exceptional occurrences that are not errors.
+    const NOTICE    = "notice";			// Normal but significant events.
+    const INFO      = "info"; 			// Interesting events. Example: User logs in, SQL logs.
+	const DEBUG		= "debug"; 			// Detailed debug information.
+```
