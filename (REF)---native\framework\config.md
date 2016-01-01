@@ -33,7 +33,7 @@ public static function test(){
 **Example:**
 ```php
 public static function test(){
-    $instanceInfo = getInstanceInfoDetails();
+    $instanceInfo = config::getInstanceInfoDetails();
     ios::out("This website name is ".$instanceInfo["app_name"]." and the url is ".$instanceInfo["url"]." .");
     //Outputs: This website name is myWebsiteName and the url is http://mywebsitename.com .
 }
@@ -50,7 +50,7 @@ public static function test(){
 **Example:**
 ```php
 public static function test(){
-    $instanceInfo = getInstanceHtmlDetails();
+    $instanceInfo = config::getInstanceHtmlDetails();
     ios::out("This website is set for ".$instanceInfo["user_lang"]." language.");
     //Outputs: This website is set for en language.
 }
@@ -66,7 +66,7 @@ public static function test(){
 **Example:**
 ```php
 public static function test(){
-    $instanceInfo = getInstanceDatabaseDetails();
+    $instanceInfo = config::getInstanceDatabaseDetails();
     ios::out("This website database is hosted in ".$instanceInfo["host"]." .");
     //Outputs: This website database is hosted in localhost .
     //Of course you SHOULD NOT display this kind of information
@@ -83,7 +83,7 @@ public static function test(){
 **Example:**
 ```php
 public static function test(){
-    $instanceInfo = getInstanceStartupDetails();
+    $instanceInfo = config::getInstanceStartupDetails();
     ios::out("This webapp initializes with the following class ".$instanceInfo[0]." and the following method
              ".$instanceInfo[1]." and with parameters ".$instanceInfo[2]." .");
     //Outputs: This webapp initializes with the following class \csmc\modules\csmc\myModule and the following method
@@ -92,22 +92,34 @@ public static function test(){
 }
 ```
 
-### setPostAndGetParams
+### setInstanceTimezoneDetails
 
-**Description:** Sets in the session variable "get_params" and "post_params" the GET and POST parameters.
+**Description:** Sets the timezone as configured in the config file.
 
-**Return: ** void
-
-### commands
-
-**Description:** A list of commands that can be executed in many situations.
-
-**Return: ** void
+**Return:** True if timezone set successfully. False if timezone identifier is invalid.
 
 **Example:**
 ```php
-   //Usage in url would be something like:
-   // - http://myapp.com/?exit
-   // - http://myapp.com/?log
+public static function test(){
+    if(config::setInstanceTimezoneDetails() == true){
+        $wrap = "Timezone set!";
+    } else {
+        $wrap = "Timezone not set! Invalid timezone identifier.";
+    }
+    ios::out("", $wrap);
+}
+```
+
+### getInstanceTimezoneDetails
+
+**Description:** Sets the timezone as configured in the config file.
+
+**Return:** True if timezone set successfully. False if timezone identifier is invalid.
+
+**Example:**
+```php
+public static function test(){
+    $wrap = config::getInstanceTimezoneDetails();
+    ios::out($wrap);
 }
 ```
