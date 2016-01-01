@@ -92,17 +92,22 @@ public static function test(){
 }
 ```
 
-/**
-	 * ios::setGetParams()
-	 * 
-	 * @param mixed $string
-	 * @return void
-	 */
-	public static function setGetParams($string){
-		if(!isset($_SESSION["get_params"])){
-			self::setPostAndGetParams();
-		}
-        foreach(explode("/", $string) as $value){
-            $_SESSION["get_params"][] = $string;
-        }		
-	}
+### setPostAndGetParams
+
+**Description:** Sets in the session variable "get_params" and "post_params" the GET and POST parameters.
+
+**Return: ** void
+
+### commands
+
+**Description:** A list of commands that can be executed in many situations.
+
+**Return: ** void
+
+**Example:**
+```php
+   //Usage in url would be something like:
+   // - http://myapp.com/?exit
+   // - http://myapp.com/?log
+}
+```
