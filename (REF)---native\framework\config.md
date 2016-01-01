@@ -119,7 +119,8 @@ public static function test(){
 **Example:**
 ```php
 public static function test(){
-    $wrap = config::getInstanceTimezoneDetails();
+    $wrap = "This server is set to the ".config::getInstanceTimezoneDetails()." timezone.";
     ios::out($wrap);
+    //Outputs: This server is set to the Europe/Lisbon timezone.
 }
 ```
