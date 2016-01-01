@@ -12,9 +12,9 @@ The are no attributes for this class.
 
 ### getSalt
 
-**Description: ** Returns the application salt.
+**Description:** Returns the application salt.
 
-**Return: **string
+**Return:**  string
 
 **Example:**
 ```php
@@ -26,9 +26,9 @@ public static function test(){
 
 ### getInstanceInfoDetails
 
-**Description: ** The instance info details (app_name, url, image).
+**Description:** The instance info details (app_name, url, image).
 
-**Return: ** Returns an empty array if not set. Else a multidimensional associate array.
+**Return:** Returns an empty array if not set. Else a multidimensional associate array.
 
 **Example:**
 ```php
@@ -41,11 +41,11 @@ public static function test(){
 
 ### getInstanceHtmlDetails
 
-**Description: ** Returns an array with the instance info as set in the config file.
+**Description:** Returns an array with the instance info as set in the config file.
                   The instance html info details (charset, viewport, generator, base,
 	          favicon, user_lang, description, keywords, author, robots, atst, amwac, amawsbs).
 
-**Return: ** Returns an empty array if not set. Else a multidimensional associate array.
+**Return:** Returns an empty array if not set. Else a multidimensional associate array.
 
 **Example:**
 ```php
@@ -58,10 +58,10 @@ public static function test(){
 
 ### getInstanceDatabaseDetails
 
-**Description: **Returns an array with the instance omysqli database connection details as set in the config file.
+**Description:** Returns an array with the instance omysqli database connection details as set in the config file.
                  This method retrieves the information directly from the config file each time
 
-**Return: ** Returns an empty array if not set. Else a multidimensional associate array (host, user, password, db).
+**Return:** Returns an empty array if not set. Else a multidimensional associate array (host, user, password, db).
 
 **Example:**
 ```php
@@ -78,7 +78,7 @@ public static function test(){
 **Description:** Returns the full qualified classname and method to be executed on startup as well the GET parameters.
                  If the user is logged in a different set of parameters is send as set in the config file.
 
-**Return: ** Redirects to a erro page if not set. The full qualified classname, method and GET parameters if set and the class and method exist(classname, method, GET parameters). An empty array if set but the class or method don't exist.
+**Return:** Redirects to a erro page if not set. The full qualified classname, method and GET parameters if set and the class and method exist(classname, method, GET parameters). An empty array if set but the class or method don't exist.
 
 **Example:**
 ```php
