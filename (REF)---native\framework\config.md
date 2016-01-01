@@ -72,3 +72,37 @@ public static function test(){
     //Of course you SHOULD NOT display this kind of information
 }
 ```
+
+### getInstanceStartupDetails
+
+**Description:** Returns the full qualified classname and method to be executed on startup as well the GET parameters.
+                 If the user is logged in a different set of parameters is send as set in the config file.
+
+**Return: ** Redirects to a erro page if not set. The full qualified classname, method and GET parameters if set and the class and method exist(classname, method, GET parameters). An empty array if set but the class or method don't exist.
+
+**Example:**
+```php
+public static function test(){
+    $instanceInfo = getInstanceStartupDetails();
+    ios::out("This webapp initializes with the following class ".$instanceInfo[0]." and the following method
+             ".$instanceInfo[1]." and with parameters ".$instanceInfo[2]." .");
+    //Outputs: This webapp initializes with the following class \csmc\modules\csmc\myModule and the following method
+    //         myMethod and with parameters parameter1value/parameter2value .
+    //Of course you SHOULD NOT display this kind of information
+}
+```
+
+/**
+	 * ios::setGetParams()
+	 * 
+	 * @param mixed $string
+	 * @return void
+	 */
+	public static function setGetParams($string){
+		if(!isset($_SESSION["get_params"])){
+			self::setPostAndGetParams();
+		}
+        foreach(explode("/", $string) as $value){
+            $_SESSION["get_params"][] = $string;
+        }		
+	}
