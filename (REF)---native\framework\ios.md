@@ -21,8 +21,6 @@ The are no attributes for this class.
 
 **Example:**
 ```php
-   //Usage in url would be something like:
-   // - http://myapp.com/?exit
-   // - http://myapp.com/?log
+   //...
 }
 ```
