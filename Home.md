@@ -8,6 +8,7 @@ There is lot of work to do, bellow I list what as been done and what will be don
 1. Source code files are all documented.
 2. Platform is stable enough for creating a simple websites with functionality added through csmc modules.
 3. 8% of the reference manual for the native methods.
+4. SEO support by adding support to _escaped_fragment_ mechanic.
 
 ### What is being done
 1. The reference manual.
@@ -20,5 +21,4 @@ There is lot of work to do, bellow I list what as been done and what will be don
 2. Optimize and remove redundant css code.
 3. Document the javascript source code.
 4. Added functionality for:
-    1. SEO support by adding support to _escaped_fragment_ mechanic
-    2. Improve the general API as needed
+    1. Improve the general API as needed.
