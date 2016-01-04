@@ -14,13 +14,10 @@ The are no attributes for this class.
 
 **Description:** Sets in the session variable "get_params" and "post_params" the GET and POST parameters.
 
-**Return: ** void
+**Parameters:** $string - The string to add to the get parameters.
 
-### commands
+**Return:** void
 
-**Description:** A list of commands that can be executed in many situations.
-
-**Return: ** void
 
 **Example:**
 ```php
