@@ -1,6 +1,6 @@
 # Welcome to the CSMC-PHP-Framework wiki!
 
-The CSMC Framework is a PHP framework created for personal use in research projects and now available as an open-source software. It is still under development and is expected to be ready for production as soon as possible.
+The CSMC Framework is a PHP framework created for personal use in research projects. It is not corrently being developed.
 
 There is lot of work to do, bellow I list what as been done and what will be done:
 
