@@ -10,12 +10,6 @@ There is lot of work to do, bellow I list what as been done and what will be don
 3. 8% of the reference manual for the native methods.
 4. SEO support by adding support to _escaped_fragment_ mechanic. (From October 2015 google officially deprecated this   mechanism and now bots will render SPA applications)
 
-### What is being done
-1. The reference manual.
-2. A blog module with a back-office.
-3. An authentication system (login, sign up, email, admin back-office).
-4. Search for bugs. (FOREVER, AND EVER...)
-
 ### What will be done
 1. Optimize a lot the javascript/jquery source code (I have little experience on javascript).
 2. Optimize and remove redundant css code.
@@ -25,3 +19,7 @@ There is lot of work to do, bellow I list what as been done and what will be don
 5. Possible migration to AngularJS.
 6. Migration of css code to stylus or sass code.
 7. Improvements on the way errors are displayed and handled by the client.
+8. The reference manual.
+9. A blog module with a back-office.
+10. An authentication system (login, sign up, email, admin back-office).
+11. Search for bugs. (FOREVER, AND EVER...)
